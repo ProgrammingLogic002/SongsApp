@@ -1,12 +1,12 @@
 import mongoose from 'mongoose';
 
 const listaFavoritosSchema = new mongoose.Schema({
-    usuario: {
+    usuario_id: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Usuario',
         required: true
     },
     portada: { type: String, required: true }
-}, { timestamps: true });
+}, { versionKey: false });
 
-export const ListaFavoritos = mongoose.model('ListaFavoritos', listaFavoritosSchema);
+export const ListaFavoritos = mongoose.model('ListaFavoritos', listaFavoritosSchema, 'ListaFavoritos');

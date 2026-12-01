@@ -1,21 +1,23 @@
 import { Router } from 'express';
+import { requerirSesion } from '../Middleware/requerirSesion.js';
 import {
     obtenerFavoritos,
     agregarAFavoritos,
     quitarDeFavoritos,
     cambiarOrdenFavoritos,
     modificarPortadaLista,
-    reproducirEnOrden
+    reproducirEnOrden,
 } from '../Controllers/FavoritoController.js';
 
 const router = Router();
 
-// Rutas de lista de favoritos
-router.get('/', obtenerFavoritos);
-router.post('/', agregarAFavoritos);
-router.delete('/:cancionId', quitarDeFavoritos);
-router.put('/orden', cambiarOrdenFavoritos);
-router.put('/portada', modificarPortadaLista);
-router.get('/reproducir', reproducirEnOrden);
+router.use(requerirSesion);
+
+router.get('/', requerirSesion, obtenerFavoritos);
+router.post('/', requerirSesion, agregarAFavoritos);
+router.delete('/:cancionId', requerirSesion, quitarDeFavoritos);
+router.put('/orden', requerirSesion, cambiarOrdenFavoritos);
+router.put('/portada', requerirSesion, modificarPortadaLista);
+router.get('/reproducir', requerirSesion, reproducirEnOrden);
 
 export default router;

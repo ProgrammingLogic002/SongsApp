@@ -2,6 +2,6 @@ import mongoose from 'mongoose';
 
 const generoSchema = new mongoose.Schema({
     nombre: { type: String, required: true }
-}, { timestamps: true });
+}, { versionKey: false });
 
-export const Genero = mongoose.model('Genero', generoSchema);
+export const Genero = mongoose.model('Genero', generoSchema, 'Genero');

@@ -11,8 +11,7 @@ from controllers import auth_controller, usuario_controller, cancion_controller,
 
 # Conexion a Mongo
 # Conexion a Mongo (directo al contenedor)
-connect(host='mongodb://admin:Z%258tKRvh%21UQA4okQ4gnGv%40@mongodb:27017/songsapp_db?authSource=admin')
-
+connect(host=os.environ["MONGODB_URI"])
 # UNIFICACION DE QUERIES
 class Query(
     genero.Query, 

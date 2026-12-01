@@ -5,11 +5,11 @@ const cancionSchema = new mongoose.Schema({
     autor: { type: String, required: true },
     portada: { type: String, required: true },
     archivo_audio: { type: String, required: true },
-    genero: {
+    genero_id: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Genero',
         required: true
     }
-}, { timestamps: true });
+}, { versionKey: false });
 
-export const Cancion = mongoose.model('Cancion', cancionSchema);
+export const Cancion = mongoose.model('Cancion', cancionSchema, 'Cancion');

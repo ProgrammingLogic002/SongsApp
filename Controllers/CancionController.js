@@ -1,4 +1,5 @@
 import { Cancion } from '../Models/cancion.js';
+import { Genero } from '../Models/genero.js';
 
 export const obtenerCancionesDisponibles = async (req, res) => {
     try {
@@ -19,7 +20,7 @@ export const crearCancion = async (req, res) => {
             autor, 
             portada, 
             archivo_audio, 
-            genero 
+            genero_id 
         });
 
         await nuevaCancion.save();
@@ -31,14 +32,37 @@ export const crearCancion = async (req, res) => {
 
 // 3. Agrupar por género
 //falto reproducir lista de canciones 
-export const agruparPorGenero = async (req, res) => {
+export const agruparPorGenero = async (req, res, next) => {
     try {
-        const cancionesPorGenero = await Cancion.aggregate([
-            { $group: { _id: "$genero", canciones: { $push: "$$ROOT" } } }
+        const grupos = await Cancion.aggregate([
+        {
+            $group: {
+            _id: '$genero_id',
+            canciones: { $push: '$$ROOT' },
+            },
+        },
+        {
+            $lookup: {
+            from: Genero.collection.name,
+            localField: '_id',
+            foreignField: '_id',
+            as: 'genero',
+            },
+        },
+        { $unwind: '$genero' },
+        {
+            $project: {
+            _id: 1,
+            generoNombre: '$genero.nombre',
+            canciones: 1,
+            },
+        },
+        { $sort: { generoNombre: 1 } },
         ]);
-        res.status(200).json(cancionesPorGenero);
+
+        return res.status(200).json(grupos);
     } catch (error) {
-        res.status(500).json({ mensaje: "Error al agrupar por género", error: error.message });
+        return next(error);
     }
 };
 
@@ -57,16 +81,27 @@ export const obtenerDatosCancion = async (req, res) => {
 };
 
 // 5. Ruta de audio
-export const obtenerRutaAudio = async (req, res) => {
+export const obtenerRutaAudio = async (req, res, next) => {
     try {
         const { id } = req.params;
-        const cancion = await Cancion.findById(id).select('rutaAudio titulo');
-        if (!cancion) {
-            return res.status(404).json({ mensaje: "Canción no encontrada" });
+
+        if (!/^[a-f0-9]{24}$/i.test(id)) {
+        return res.status(400).json({ mensaje: 'ID de canción inválido' });
         }
-        res.status(200).json({ rutaAudio: cancion.rutaAudio });
+
+        const cancion = await Cancion.findById(id)
+        .select('archivo_audio')
+        .lean();
+
+        if (!cancion) {
+        return res.status(404).json({ mensaje: 'Canción no encontrada' });
+        }
+
+        return res.status(200).json({
+        rutaAudio: cancion.archivo_audio ?? null,
+        });
     } catch (error) {
-        res.status(500).json({ mensaje: "Error al obtener la ruta del audio", error: error.message });
+        return next(error);
     }
 };
 
