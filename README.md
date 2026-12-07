@@ -143,4 +143,11 @@ Relaciona las canciones con una lista de favoritos y permite conservar el orden 
 
 # Conclusiones del equipo:
 
+Giordanna Garcia:
+Para desarrollar SongsApp con REST y GraphQL, dedicamos tiempo a organizar la estructura del proyecto y a probar las peticiones en Postman. Al comparar ambas APIs, vimos que en REST usamos distintas rutas y métodos HTTP según la operación, mientras que en GraphQL podemos elegir qué campos recibir en cada consulta. Esa flexibilidad nos resultó práctica al momento de hacer las pruebas. Docker Compose nos ayudó a levantar ambas APIs y MongoDB de forma local, y Kubernetes nos permitió desplegar los tres componentes a partir de las imágenes publicadas. Con esta práctica aprendimos a comparar dos formas de construir una API y a preparar el proyecto para que otra persona pueda ejecutarlo y probarlo.
+
+Gael Gamez:
+En este proyecto aprendi bastante sobre los temas del parcial ya que pudimos probarlos en la practica y experimentar directamente con ellos. Al principio desconocia completamente estas cosas y se veian complicadas y pesadas desde afuera pero ya haciendolo me siento con mas confianza para seguir usando e implementando graphql docker y kubernetes y se nota bien util y hasta accesible cuando un proyecto lo requiere. Aunque levantar el backend de una app de musica con REST y GraphQL funcionando a la par cada uno en su contenedor y conectandose al mismo tiempo con MongoDB en otro contenedor tuvo sus complicaciones para que todo quedara bien conectado, ademas de subir el manifiesto de kubernetes a github y probar creando y consultando una categoria, hizo que con esto entienda mejor como se desarrollan los proyectos y como se conectan las piezas en la arquitectura.
+
+Maximiliano Franco:
 
